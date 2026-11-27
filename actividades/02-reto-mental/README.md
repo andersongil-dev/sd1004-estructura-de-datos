@@ -2,12 +2,26 @@
 
 **Estudiante:** Anderson Gil · SD1004 · Institución Universitaria Pascual Bravo
 
-Estas son tres formas posibles de organizar los datos en esas aplicaciones.
+## 1. WhatsApp
 
-| Aplicación | Estructura propuesta | Razón |
-|---|---|---|
-| WhatsApp, mensajes pendientes de envío | Cola FIFO | Sale primero el mensaje que lleva más tiempo esperando. Una pila invertiría el orden. Los reintentos y las prioridades pueden cambiarlo. |
-| Spotify, cola de reproducción | Lista doblemente enlazada | Puedo pasar a la canción anterior o siguiente e insertar otra cambiando enlaces. En un arreglo tendría que mover canciones para abrir espacio. |
-| Aplicación de mapas, historial de pantallas | Pila | Al pulsar «atrás», saco la pantalla actual y vuelvo a la anterior. Una cola sacaría la más antigua. |
+**¿Qué estructura creo que usa WhatsApp para los mensajes pendientes?**  
+Creo que podría usar una cola FIFO. Si envío dos mensajes sin conexión, espero que al recuperar la señal salga primero el que escribí antes.
 
-Una aplicación puede usar varias estructuras según lo que necesite hacer con los datos.
+**¿Por qué elegiría una cola?**  
+Con una cola mantengo el orden de envío. Si usara una pila, saldría primero mi último mensaje. También tendría en cuenta que un reintento o una prioridad podrían cambiar ese orden.
+
+## 2. Spotify
+
+**¿Qué estructura creo que usa Spotify para la reproducción?**  
+Creo que podría usar una lista doblemente enlazada. Así puedo pasar de la canción que escucho a la siguiente o volver a la anterior.
+
+**¿Por qué elegiría esa lista?**  
+Si quiero poner una canción justo después de la actual, puedo insertarla cambiando los enlaces entre canciones. Con un arreglo tendría que mover las que vienen después para abrir espacio.
+
+## 3. Aplicación de mapas
+
+**¿Qué estructura creo que usa una aplicación de mapas para el historial de pantallas?**  
+Creo que podría usar una pila. Si abro el mapa, luego un lugar y después su ruta, al tocar «atrás» espero volver al lugar.
+
+**¿Por qué elegiría una pila?**  
+Con una pila quito primero la última pantalla que abrí. Si usara una cola, quitaría primero el mapa, que fue la pantalla más antigua.
