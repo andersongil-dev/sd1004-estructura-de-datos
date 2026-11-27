@@ -17,4 +17,4 @@
 ## Exposiciones
 - [Tema 04 — A estrella, búsqueda con heurísticas](exposiciones/04-algoritmo-a-star/README.md)
 
-Se usó ChatGPT como apoyo para preparar y revisar las respuestas de las actividades y los talleres.
+Se uso IA para aprender sobre los trabajo y mejorar la calidad de entrega en algunos casos. 
