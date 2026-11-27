@@ -2,8 +2,6 @@
 
 **Estudiante:** Anderson Gil · SD1004 · Institución Universitaria Pascual Bravo
 
-> Desarrollo asistido por ChatGPT, para revisión personal antes de entregar. Se sigue el enunciado del taller disponible en el repositorio de referencia, con explicaciones independientes.
-
 ## 1. Reconocer la estructura
 
 | Situación | Elección y razón |
@@ -36,7 +34,7 @@ El 4 queda como base y tope. Peek consulta sin retirar.
 
 ### 2.2 Casos límite
 
-Pop y peek sobre una pila vacía deben comprobar que exista un elemento; pueden retornar nulo si este no es un dato válido, o reportar un error controlado.
+Antes de usar `pop` o `peek`, reviso si la pila está vacía. En ese caso puedo devolver nulo, si ese valor está reservado, o indicar un error.
 
 ```text
 deshacer(pila):
@@ -46,7 +44,7 @@ deshacer(pila):
 
 ### 2.3 Deshacer acciones
 
-Base → tope: [escribir, borrar, pegar] → [escribir, borrar] → [escribir]. Primero se deshace pegar porque fue la última acción; después borrar.
+Con el tope a la derecha, la pila pasa de [escribir, borrar, pegar] a [escribir, borrar] y luego a [escribir]. Se deshace primero pegar y después borrar.
 
 ## 3. Colas
 
@@ -75,13 +73,13 @@ atender(cola):
     retornar cola.desencolar()
 ```
 
-Si está vacía, no cambio los enlaces. Si queda vacía tras retirar, tanto frente como final deben quedar en nulo. Insertar por el frente y retirar por el final puede seguir siendo FIFO si se invierte toda la orientación; no coincide con las definiciones de frente y final dadas en el taller.
+Si la cola está vacía, devuelvo nulo y dejo los enlaces como están. Al sacar al último, frente y final quedan en nulo. En el taller se entra por el final y se sale por el frente. Invertir ambos extremos también conserva el orden FIFO si se usan así siempre.
 
 ## 4. Listas enlazadas simples
 
 ### 4.1 Construcción
 
-Cada flecha representa siguiente; el primer valor es cabeza y el último valor es el extremo final.
+La cabeza apunta al primer nodo. Cada flecha lleva al siguiente y el último apunta a nulo.
 
 ```text
 inicio:             cabeza → nulo
@@ -116,11 +114,13 @@ insertarInicio(cabeza, x):
     retornar nuevo
 ```
 
-El llamador actualiza cabeza con el resultado de insertarInicio. Si se mantiene un puntero final, también debe asignarse al nuevo nodo cuando antes estaba vacía.
+Guardo el resultado de `insertarInicio` en `cabeza`. Si la lista estaba vacía y uso un puntero al final, ese puntero también queda en el nuevo nodo.
 
 ### 4.3 Bordes
 
-Insertar en vacío: cabeza → nulo pasa a cabeza → [x] → nulo. Insertar en lista existente: cabeza → [7] → [13] pasa a cabeza → [x] → [7] → [13]. Al quitar el primero, cabeza toma su siguiente; por ejemplo [7] → [13] → [24] pasa a [13] → [24]. Si solo había un nodo, cabeza y final quedan en nulo; si no había ninguno, no retiro nada.
+- Al insertar x en una lista vacía, queda cabeza → [x] → nulo.
+- Si ya tenía [7] → [13], queda cabeza → [x] → [7] → [13].
+- Al quitar el primero de [7] → [13] → [24], la cabeza pasa a 13 y queda [13] → [24]. Si quito el único nodo, cabeza y final quedan en nulo. Si la lista está vacía, la dejo igual.
 
 ## 5. Listas circulares
 
@@ -149,7 +149,7 @@ si cabeza ≠ nulo:
     hasta p = cabeza
 ```
 
-Comparo identidad de los nodos, no sus valores.
+El recorrido termina cuando vuelvo al mismo nodo de inicio, incluso si hay datos repetidos.
 
 ### 5.2 Eliminaciones
 
@@ -180,11 +180,13 @@ nulo ← Domingo ⇄ Lunes ⇄ Martes ⇄ Miércoles ⇄ Jueves ⇄ Viernes → 
 nulo ← Domingo ⇄ Lunes ⇄ Martes ⇄ Jueves ⇄ Viernes → nulo
 ```
 
-Al insertar Domingo, cambio Lunes.anterior = Domingo, Domingo.siguiente = Lunes y cabeza = Domingo; Domingo.anterior = nulo. Para Viernes, Jueves.siguiente = Viernes, Viernes.anterior = Jueves, Viernes.siguiente = nulo y último = Viernes. Al retirar Miércoles, Martes.siguiente = Jueves y Jueves.anterior = Martes; desconecto las referencias del nodo retirado.
+- **Domingo al inicio.** Domingo queda como cabeza, con anterior en nulo y siguiente en Lunes. Lunes apunta hacia atrás a Domingo.
+- **Viernes al final.** Jueves apunta a Viernes. Viernes queda como último, con anterior en Jueves y siguiente en nulo.
+- **Quitar Miércoles.** Martes apunta hacia adelante a Jueves y Jueves hacia atrás a Martes. Luego desconecto Miércoles.
 
 ### 6.3 Comparación
 
-La lista doble permite pasar de Jueves a Martes directamente después de retirar Miércoles, sin recorrer desde la cabeza. A cambio necesita un enlace adicional por nodo y más actualizaciones al modificarla.
+Al quitar Miércoles, puedo volver de Jueves a Martes en un paso. Para eso guardo un enlace más por nodo y actualizo ambos sentidos cuando la lista cambia.
 
 ## 7. Análisis y elección
 
@@ -204,6 +206,6 @@ Si una cola solo conoce el frente, encolar al final requiere encontrar el últim
 
 ## 8. Reflexión
 
-La forma de enlazar los nodos determina cómo puedo acceder a ellos. En una pila trabajo desde el tope y respeto LIFO. En una cola utilizo ambos extremos para mantener FIFO. En una lista simple, insertar en la cabeza resulta barato, pero buscar el último puede requerir recorrerla. En la circular, el último enlace permite continuar desde el comienzo. En la doble, los dos enlaces facilitan avanzar y retroceder. Por eso conviene elegir la estructura pensando primero en las operaciones que necesito.
+Para deshacer usaría una pila porque sale primero la última acción (LIFO). Para los turnos usaría una cola porque sale primero quien llegó antes (FIFO). En una lista simple es fácil insertar al inicio, pero llegar al final puede requerir un recorrido. Una circular sirve para repetir turnos y una doble para avanzar y retroceder.
 
 **Referencia:** enunciado SD1004, taller de pilas, colas y listas enlazadas, disponible en [repositorio de referencia](https://github.com/jeantaborda298/sd1004-estructuras/tree/main/Taller%202).

@@ -2,8 +2,6 @@
 
 **Estudiante:** Anderson Gil · SD1004 · Institución Universitaria Pascual Bravo
 
-> Material preparado con asistencia de ChatGPT, para revisión personal antes de entrega.
-
 ## Parte 1 — Big O
 
 ### 1.1 Clasificar complejidades
@@ -17,55 +15,58 @@
 | Consultar la hora | O(1) | Es una operación independiente del tamaño de los datos. |
 
 ### 1.2 De la vida real al análisis
-Guardar la ropa limpia en el clóset. Tomo una prenda, la doblo y la ubico en su cajón, y repito lo mismo con la siguiente. Cada prenda me cuesta más o menos el mismo tiempo, así que si tengo el doble de ropa me demoro el doble.
-Si la entrada se hace 10 veces más grande (de 20 prendas paso a 200), el tiempo también se multiplica por 10. No se dispara ni se estanca: crece parejo con la cantidad, y eso es justo lo que significa O(n).
+Para guardar la ropa, doblo cada prenda y la pongo en su cajón. Si cada prenda toma más o menos el mismo tiempo, con el doble de ropa tardo el doble. Pasar de 20 a 200 prendas toma unas 10 veces más. El costo es O(n).
+
 ### 1.3 ¿Cuál escala mejor?
-Recomendaría la Forma B, la O(n log n). Con n = 5 la Forma A puede ganar porque son tan pocos datos que la diferencia se siente en microsegundos y pesan más otras cosas (lo simple que sea el código, las operaciones internas de cada una). Pero eso solo se sostiene mientras n sea diminuto.
-El problema es que O(n²) crece mucho más rápido. Con n = 1000, la Forma A hace del orden de 1.000.000 de operaciones y la Forma B unas 10.000: ya es 100 veces peor. Con n = 1.000.000 la diferencia se vuelve impagable. Como el enunciado dice que no sé qué tan grande será n en el futuro, prefiero la que aguanta el crecimiento, no la que gana en el caso chiquito.
+
+Elegiría la forma B, O(n log n), porque la cantidad de datos puede crecer. Con 5 datos, la forma A, O(n²), podría ganar si cada operación es más rápida. Con 1.000 datos, n² vale 1.000.000 y n log₂ n ronda los 10.000. Con un millón de datos, la diferencia crece aún más.
+
 ### 1.4 Verdadero o falso
-a. Falso. Big O no habla de segundos reales, habla de cómo crece el tiempo. Un O(1) puede tener una operación pesada por dentro y demorarse más que un O(n) que recorre solo 3 elementos. Lo que sí es cierto es que a medida que n crece, un algoritmo de costo constante escala mejor que uno lineal, bajo el mismo modelo de costos.
-b. Verdadero. Big O describe el comportamiento del crecimiento, no una medición en segundos. Por eso el mismo algoritmo es O(n) en un computador viejo y en uno nuevo, aunque los tiempos reales sean distintos.
-c. Falso. Acceder por índice es O(1). El arreglo no se recorre: con la dirección base, el índice y el tamaño de cada casilla se calcula directamente en dónde está el dato. Pedir arreglo[5] cuesta lo mismo que pedir arreglo[0].
+
+a. **Falso.** Una operación O(1) costosa puede tardar más que recorrer 3 elementos. Su ventaja es que el costo se mantiene al crecer la entrada.
+
+b. **Verdadero.** Cambiar de computador puede cambiar los segundos que tarda el algoritmo. Si recorre una vez los mismos n datos, sigue siendo O(n).
+
+c. **Falso.** El acceso por índice cuesta O(1). Con la base, el índice y el tamaño de cada casilla calculo la dirección de `arreglo[5]` igual de rápido que la de `arreglo[0]`.
+
 ## Parte 2 — Arreglos 1D
 
 ### 2.1 Diseña el arreglo
-índice: 0 1 2 3 4 5
-valor: [3.5] [4.2] [2.8] [5.0] [3.9] [4.5]
-La tercera nota que ingresé es 2.8 y está en el índice 2. Esto pasa porque los índices arrancan en 0, entonces la posición "número 3" para una persona es el índice 2 para el computador.
-Para llegar directo a la última nota sin recorrer nada:
-ultima = notas[5]
-o de forma más general, que sirve aunque cambie el tamaño:
-ultima = notas[longitud(notas) - 1]
-### 2.2 Direcciones de memoria
-Base = 0x2000, cada valor ocupa 4 bytes.
-notas[0] = 0x2000 + (0 × 4) = 0x2000
-notas[3] = 0x2000 + (3 × 4) = 0x2000 + 12 = 0x200C
-notas[5] = 0x2000 + (5 × 4) = 0x2000 + 20 = 0x2014
-Acceder a notas[3] cuesta lo mismo que acceder a notas[0] porque el computador no va contando casillas hasta llegar. Solo hace una multiplicación y una suma con la fórmula, y con ese resultado va directo a esa dirección de RAM. Sea el índice 0, el 3 o el 500, siempre son las mismas dos operaciones, y por eso es O(1). Esto funciona gracias a que el arreglo está guardado seguido en memoria y todas las casillas ocupan lo mismo.
-### 2.3 Búsqueda lineal vs. binaria
-edades = [15, 18, 20, 23, 27, 31, 35, 40], busco el 31.
-Búsqueda lineal (arranca en el índice 0 y va de uno en uno):
-1.	¿15 es 31? No
-2.	¿18 es 31? No
-3.	¿20 es 31? No
-4.	¿23 es 31? No
-5.	¿27 es 31? No
-6.	¿31 es 31? Sí, lo encontré en el índice 5.
-Total: 6 comparaciones.
-Búsqueda binaria (arranca por la mitad y va cortando):
-Inicio = 0, fin = 7. Mitad = (0+7)/2 = 3, ahí está el 23.
-1.	¿31 es 23? No, y como 31 es mayor, boto toda la mitad de abajo y me quedo con inicio = 4.
-Inicio = 4, fin = 7. Mitad = (4+7)/2 = 5, ahí está el 31.
-2.	¿31 es 31? Sí, lo encontré.
-Total: 2 comparaciones.
-La binaria solo sirve con el arreglo ordenado porque toda su lógica es poder botar la mitad de los datos de una. Cuando compara con el valor del centro y decide "me voy para arriba" o "me voy para abajo", está confiando en que todo lo que quedó de un lado es menor y todo lo del otro es mayor. Si el arreglo está desordenado esa suposición es falsa, entonces botaría una mitad donde tal vez sí estaba el dato y devolvería que no existe estando ahí.
-Con 1 millón de elementos seguiría usando la binaria sin dudarlo. La lineal es O(n): en el peor caso son 1.000.000 de comparaciones. La binaria es O(log n): como en cada paso parte el problema a la mitad, con unas 20 comparaciones ya cubrió el millón entero (2^20 ≈ 1.048.576). La única condición es que el arreglo esté ordenado.
-### 2.4 Insertar un elemento
-Insertar al final habiendo espacio: es lo más barato que hay. Voy directo a la primera casilla libre, escribo el valor y actualizo el contador de cuántos elementos tengo. No toco a nadie más, así que es O(1).
-Insertar al final sin espacio: toca crear un arreglo nuevo más grande, copiar los 5 valores viejos uno por uno al nuevo, y ahí sí meter el valor nuevo. Como hay que copiar todos los elementos, el costo depende de cuántos haya: es O(n).
-Insertar el 21 en la mitad para que quede ordenado: primero busco dónde va. El 21 es mayor que 20 (índice 2) y menor que 23 (índice 3), entonces le toca el índice 3. Pero esa casilla está ocupada, así que tengo que correr un puesto a la derecha a todos los que están de ahí en adelante, y hacerlo empezando por el final para no sobrescribir datos: el 27 se pasa a la casilla siguiente, luego el 23, y ya con el índice 3 libre escribo el 21. Queda [15, 18, 20, 21, 23, 27]. Como en el peor caso (insertar al principio) hay que correr todos los elementos, es O(n). Y ojo que si además no había espacio, primero toca hacer el arreglo nuevo y copiar.
-Comparando: insertar al final con espacio es O(1) porque es una sola operación sin importar el tamaño. Insertar en la mitad, o al final sin espacio, es O(n) porque el trabajo crece igual que la cantidad de datos. Esa es la debilidad grande de los arreglos: son buenísimos para leer (O(1)) pero caros para insertar y borrar en el medio.
 
+| Índice | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Nota | 3.5 | 4.2 | 2.8 | 5.0 | 3.9 | 4.5 |
+
+La tercera nota es 2.8 y está en el índice 2 porque cuento desde 0. La última es `notas[5]`, o `notas[longitud(notas) - 1]` para cualquier arreglo con datos.
+
+### 2.2 Direcciones de memoria
+
+Las notas están seguidas en memoria. La base es 0x2000 y cada nota ocupa 4 bytes.
+
+| Nota | Cálculo | Dirección |
+|---|---|---|
+| `notas[0]` | 0x2000 + 0 × 4 | 0x2000 |
+| `notas[3]` | 0x2000 + 3 × 4 | 0x200C |
+| `notas[5]` | 0x2000 + 5 × 4 | 0x2014 |
+
+Para cualquier índice hago una multiplicación y una suma. Por eso consultar `notas[3]` cuesta lo mismo que consultar `notas[0]`, O(1).
+
+### 2.3 Búsqueda lineal vs. binaria
+
+Busco 31 en `[15, 18, 20, 23, 27, 31, 35, 40]`.
+
+- **Lineal.** Reviso 15 → 18 → 20 → 23 → 27 → 31. Lo encuentro en el índice 5 tras 6 comparaciones.
+- **Binaria.** Entre los índices 0 y 7 reviso el 3, que contiene 23. Como 31 es mayor, sigo entre 4 y 7. El centro es el índice 5 y ahí está 31. Hice 2 comparaciones.
+
+El orden permite descartar una mitad con cada comparación. Si los valores estuvieran mezclados, podría descartar el 31 por error. Con un millón de datos ordenados usaría la binaria, O(log n). En el peor caso son unas 20 comparaciones, frente a un millón con la lineal, O(n).
+
+### 2.4 Insertar un elemento
+
+- **Al final con espacio.** Escribo en la primera casilla libre y actualizo el contador. Cuesta O(1).
+- **Al final sin espacio.** Creo un arreglo más grande, copio los 5 datos y agrego el nuevo. Copiar n datos cuesta O(n).
+- **Insertar 21 en orden.** Va entre 20 y 23, en el índice 3. Si falta espacio, primero amplío el arreglo. Muevo 27 y luego 23 una casilla a la derecha para evitar sobrescribirlos. Queda `[15, 18, 20, 21, 23, 27]`.
+
+Leer por índice cuesta O(1). Insertar o borrar en medio puede costar O(n) porque hay que mover los datos que siguen.
 
 ## Parte 3 — Arreglos 2D
 
@@ -119,6 +120,6 @@ El ejemplo tiene 6 puestos ocupados. Se visitan f × c casillas, por lo tanto el
 
 ### 3.4 Conectando todo
 
-Big O me permite comparar cómo aumenta el esfuerzo cuando crecen los datos. Un arreglo 1D sirve para una secuencia y uno 2D para información organizada por dos coordenadas. Si conozco el índice puedo acceder directamente. Si busco un dato en un arreglo ordenado, la búsqueda binaria evita revisar todas las posiciones. Si necesito contar todos los puestos de una matriz, tengo que recorrer filas y columnas. La estructura y el algoritmo se deben elegir según las operaciones que pide el problema.
+Uso un arreglo 1D para una secuencia de notas y uno 2D para ubicar puestos por fila y columna. Con el índice llego directo al dato. Para buscar una nota en un arreglo ordenado puedo usar búsqueda binaria. Para contar los puestos ocupados reviso toda la matriz. Big O me ayuda a comparar cuánto crece el trabajo en cada caso.
 
 Referencia: enunciado del taller SD1004 clases 2–4, consultado en el repositorio de referencia del curso.

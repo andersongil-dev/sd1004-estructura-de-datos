@@ -17,4 +17,4 @@
 ## Exposiciones
 - [Tema 04 — A estrella, búsqueda con heurísticas](exposiciones/04-algoritmo-a-star/README.md)
 
-Los desarrollos nuevos y ampliados cuentan con asistencia de ChatGPT y están disponibles para revisión personal. La presentación y los PDF originales se conservan.
+Se usó ChatGPT como apoyo para preparar y revisar las respuestas de las actividades y los talleres.

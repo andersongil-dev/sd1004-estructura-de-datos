@@ -2,8 +2,6 @@
 
 **Estudiante:** Anderson Gil · SD1004 · Institución Universitaria Pascual Bravo
 
-> Material preparado con asistencia de ChatGPT, para revisión personal antes de entrega.
-
 ## Arreglo
 
 ```text
@@ -13,7 +11,7 @@ valor   |  8  |  3  | 15  |  2  |  9  |
         +-----+-----+-----+-----+-----+
 ```
 
-Las casillas están organizadas por índice. Accedo a la tercera posición mediante arreglo[2]. Los elementos no tienen que estar ordenados por valor.
+Los índices empiezan en 0. Por eso `arreglo[2]` da 15, el tercer valor. Los valores pueden estar en cualquier orden.
 
 ## Lista enlazada simple
 
@@ -21,7 +19,7 @@ Las casillas están organizadas por índice. Accedo a la tercera posición media
 cabeza → [8 | •] → [3 | •] → [15 | •] → [9 | nulo]
 ```
 
-Cada nodo contiene un dato y el enlace hacia el siguiente. El último apunta a nulo. Puedo agregar un nodo al comienzo cambiando la cabeza sin mover todos los datos.
+Cada nodo guarda un dato y apunta al siguiente. El último apunta a nulo. Para insertar al inicio, enlazo el nuevo nodo con la cabeza y lo dejo como primera posición.
 
 ## Pila
 
@@ -38,6 +36,4 @@ El plato 3 fue el último en llegar y es el primero que retiro (LIFO). Si agrego
 
 ## Reflexión
 
-La lista enlazada exige especial atención porque no basta con representar los datos: también hay que identificar hacia dónde apunta cada referencia, incluso cuando se agrega o elimina un nodo. La pila es más fácil de visualizar porque todo ocurre en el mismo extremo.
-
-> Revisar esta reflexión y adaptarla a la experiencia real de dibujo.
+Al dibujar la lista, hay que revisar las flechas cada vez que se agrega o se quita un nodo. La pila es más fácil de seguir porque los platos entran y salen por el tope.
