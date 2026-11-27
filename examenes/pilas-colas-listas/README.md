@@ -20,13 +20,13 @@ Equipo de un solo integrante: Anderson Gil Arenas realizó todas las partes.
 | 2 | [02-reparar-listas.pdf](02-reparar-listas.pdf) | Diagnóstico, recorrido y reparación de las listas 2.1 a 2.4 |
 | 3 | [03-eleccion-estructuras.pdf](03-eleccion-estructuras.pdf) | Cola para solicitudes, pila para deshacer, lista circular simple y luego doble circular para técnicos |
 
-Las versiones HTML de los mismos diagramas están en la carpeta [`html/`](html/).
+Los PDF están en esta carpeta. Se conserva el [ZIP original](examen-pilas-colas-listas.zip). Su contenido interno no ha sido revisado.
 
 ## Respuesta individual (Parte 4)
 
 | Integrante | Variante | Archivo |
 |:---:|---|---|
-| A | Retirar el nodo B; solo se ejecutó `A.siguiente = C` | [individuales/GilArenasAnderson-1.pdf](individuales/GilArenasAnderson-1.pdf) |
+| A | Retirar el nodo B; solo se ejecutó `A.siguiente = C` | [GilArenasAnderson-1.pdf](GilArenasAnderson-1.pdf) |
 
 ## Roles por parte
 
